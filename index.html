@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BBBJ Store</title>
+<style>
+:root{--blue:#3659b5;--navy:#192342;--muted:#626579;--page:#f8f7f2;--border:#e2e2e5;--slate:#52697e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--page);color:var(--navy);font-family:Arial,Helvetica,sans-serif}
+.hero{height:474px;background:var(--blue);color:#fff;padding:48px 3.75%;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.hero-copy{max-width:850px}.hero h1{font-size:clamp(58px,4.8vw,100px);line-height:.96;letter-spacing:-4px;margin:0 0 34px;font-weight:750}
+.hero p{font-size:clamp(18px,1.35vw,27px);line-height:1.45;color:#f1f3ff;margin:0 0 18px;max-width:850px}
+.hero-logo{display:flex;justify-content:center;align-items:center}.hero-logo img{width:355px;height:310px;object-fit:contain}
+main{padding:48px 3.75% 70px;max-width:2200px;margin:auto}
+.section-kicker{font-size:14px;letter-spacing:2px;font-weight:800;color:#536174;margin-bottom:8px}
+.section-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+h2{font-size:clamp(36px,2.4vw,48px);letter-spacing:-1.8px;margin:0 0 4px;font-weight:750}
+.sub{font-size:20px;color:var(--muted);margin:0}
+.cash{border:1px solid #e2e0e6;border-radius:10px;padding:10px 15px;font-size:14px;letter-spacing:1px;font-weight:800;color:#5e6172}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.product{background:white;border:1px solid var(--border);border-radius:20px;overflow:hidden;position:relative;box-shadow:0 1px 2px #18213b0b}
+.art{height:270px;display:flex;align-items:center;justify-content:center;padding:22px}
+.art img{width:100%;height:100%;object-fit:contain}
+.yellow{background:#fff1d2}.lavender{background:#f0eaff}.peach{background:#fff0df}.green{background:#e8f5e4}.pale-blue{background:#e9edff}.pink{background:#fbe8f2}
+.product-info{padding:18px 24px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:132px}
+.product-info h3{font-size:28px;margin:0 0 5px;letter-spacing:-.5px}.product-info p{font-size:19px;color:var(--muted);margin:0 0 12px}
+.price{display:inline-block;background:#eaf0f4;color:#536174;border-radius:7px;padding:7px 12px;font-size:18px;font-weight:750}
+.heart{width:64px;height:64px;flex:0 0 64px;border-radius:50%;border:1.5px solid #d8dce1;background:white;color:#526174;font-size:34px;line-height:1;cursor:pointer}
+.heart.active{background:#fff0f4;border-color:#bd4b72;color:#b52f61}
+.help{position:absolute;right:18px;top:18px;width:52px;height:52px;border:0;border-radius:50%;background:#50677e;color:white;font-size:30px;font-weight:700;cursor:pointer;z-index:1}
+.arrivals{margin-top:54px}.arrivals .art{height:270px}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:48px}
+.panel{background:#fff;border:1px solid var(--border);border-radius:20px;padding:36px 44px}
+.panel h2{margin-bottom:26px}
+.favorites{list-style:none;counter-reset:rank;margin:0;padding:0;display:grid;gap:12px}
+.favorites li{counter-increment:rank;background:#eaf0f4;border-radius:13px;padding:17px 22px;min-height:68px;display:flex;align-items:center;gap:22px;font-size:22px}
+.favorites li:before{content:counter(rank);font-weight:800}
+label{display:block;font-size:20px;font-weight:750;margin:0 0 8px}
+textarea{width:100%;height:168px;resize:vertical;border:1.5px solid #888b99;border-radius:13px;padding:14px;font:18px Arial;color:var(--navy)}
+.submit{margin-top:22px;background:var(--slate);border:0;border-radius:13px;color:white;font-size:20px;font-weight:750;padding:19px 26px;cursor:pointer}
+.note{font-size:18px;margin:26px 0 0;color:var(--navy)}.status{font-size:16px;color:#256447;font-weight:700;min-height:20px}
+footer{text-align:center;color:#656b7b;padding:0 20px 32px}
+.dialog-bg{position:fixed;inset:0;background:#17213f88;display:none;align-items:center;justify-content:center;padding:20px;z-index:5}.dialog-bg.open{display:flex}.dialog{background:white;border-radius:18px;padding:28px;max-width:440px;width:100%}.dialog h3{margin:0 0 12px}.dialog p{line-height:1.5;color:var(--muted)}.close{border:0;border-radius:9px;padding:11px 16px;background:#eaf0f4;font-weight:700;cursor:pointer}
+@media(max-width:850px){.hero{height:auto;min-height:380px;grid-template-columns:1fr .5fr}.hero-logo img{width:100%;height:auto}.art,.arrivals .art{height:210px}.bottom{grid-template-columns:1fr}.panel{padding:28px}}
+@media(max-width:620px){.hero{grid-template-columns:1fr;padding:34px 24px}.hero h1{font-size:54px;letter-spacing:-2px}.hero-logo{justify-content:flex-start}.hero-logo img{width:180px;height:160px}main{padding:32px 20px 50px}.section-top{align-items:flex-start;gap:16px;flex-direction:column}.grid{grid-template-columns:1fr}.art,.arrivals .art{height:240px}.product-info h3{font-size:24px}.product-info p{font-size:17px}.bottom{margin-top:32px}.panel{padding:24px 20px}.favorites li{font-size:18px}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="hero-copy">
+  <h1>Welcome to<br>BBBJ Store!</h1>
+  <p>Spend your Classroom Cash on snacks, from French soft bread to fruity gummies and classic cookies.</p>
+  <p>Browse the latest arrivals, tap a heart to mark a favorite, or use the store survey to suggest what we should stock next.</p>
+ </div>
+ <div class="hero-logo"><img src="assets/logo.jpg" alt="BBBJ Store logo"></div>
+</header>
+<main>
+ <section>
+  <div class="section-top"><div><div class="section-kicker">SHOP</div><h2>Products</h2><p class="sub">Spend your Classroom Cash on a sweet treat.</p></div><span class="cash">CLASSROOM CASH</span></div>
+  <div class="grid">
+   <article class="product"><div class="art yellow"><img src="assets/peelerz.jpg" alt="Peelerz mango candy"></div><div class="product-info"><div><h3>Peelerz</h3><p>Mango gummy candy</p></div><button class="heart" aria-label="Favorite Peelerz" aria-pressed="false">♡</button></div></article>
+   <article class="product"><button class="help" data-info="Sweet potato snack">?</button><div class="art lavender"><img src="assets/sweet-potato.jpg" alt="Sweet potato snack"></div><div class="product-info"><div><h3>Sweet Potato</h3><p>Sweet potato snack</p></div><button class="heart" aria-label="Favorite Sweet Potato" aria-pressed="false">♡</button></div></article>
+   <article class="product"><div class="art peach"><img src="assets/bread.jpg" alt="French soft bread"></div><div class="product-info"><div><h3>French Soft Bread</h3><p>Classic soft bread</p></div><button class="heart" aria-label="Favorite French Soft Bread" aria-pressed="false">♡</button></div></article>
+  </div>
+ </section>
+ <section class="arrivals">
+  <h2>New Arrivals</h2><p class="sub" style="margin:8px 0 24px">Try the latest additions: Hi-Chew, Oreo, and Trolli Sour Brite Crawlers.</p>
+  <div class="grid">
+   <article class="product"><div class="art green"><img src="assets/hi-chew.jpg" alt="Hi-Chew Original Mix"></div><div class="product-info"><div><h3>Hi-Chew</h3><p>Original Mix</p><span class="price">50 per piece</span></div><button class="heart active" aria-label="Favorite Hi-Chew" aria-pressed="true">♥</button></div></article>
+   <article class="product"><div class="art pale-blue"><img src="assets/oreo.jpg" alt="Oreo chocolate sandwich cookies"></div><div class="product-info"><div><h3>Oreo</h3><p>Chocolate sandwich cookies</p><span class="price">200 per 3</span></div><button class="heart" aria-label="Favorite Oreo" aria-pressed="false">♡</button></div></article>
+   <article class="product"><div class="art pink"><img src="assets/trolli.jpg" alt="Trolli Sour Brite Crawlers"></div><div class="product-info"><div><h3>Trolli</h3><p>Sour Brite Crawlers</p><span class="price">150 per bag</span></div><button class="heart active" aria-label="Favorite Trolli" aria-pressed="true">♥</button></div></article>
+  </div>
+ </section>
+ <section class="bottom">
+  <div class="panel"><h2>Fan Favorites</h2><ol class="favorites"><li>Bread</li><li>Peelerz</li><li>Whatever Mr. Warrington has in his bag</li><li>Oreo</li><li>Hi-Chew</li></ol></div>
+  <div class="panel"><h2>Store Survey</h2><form id="survey"><label for="suggestion">What do you want the store to sell?</label><textarea id="suggestion" required></textarea><button class="submit">Submit suggestion</button><p class="status" id="status" role="status"></p></form><p class="note">Suggestions aren’t shared from this preview.</p></div>
+ </section>
+</main>
+<footer></footer>
+<div class="dialog-bg" id="dialog"><div class="dialog"><h3>Product information</h3><p id="dialog-message"></p><button class="close" id="close">Close</button></div></div>
+<script>
+document.querySelectorAll('.heart').forEach(button=>button.addEventListener('click',()=>{const on=button.getAttribute('aria-pressed')!=='true';button.setAttribute('aria-pressed',String(on));button.classList.toggle('active',on);button.textContent=on?'♥':'♡'}));
+document.querySelectorAll('[data-info]').forEach(button=>button.addEventListener('click',()=>{document.getElementById('dialog-message').textContent=button.dataset.info;document.getElementById('dialog').classList.add('open')}));
+document.getElementById('close').addEventListener('click',()=>document.getElementById('dialog').classList.remove('open'));
+document.getElementById('dialog').addEventListener('click',e=>{if(e.target.id==='dialog')e.currentTarget.classList.remove('open')});
+document.getElementById('survey').addEventListener('submit',e=>{e.preventDefault();document.getElementById('status').textContent='Suggestion entered.';document.getElementById('suggestion').value=''});
+</script>
+</body></html>
